@@ -15,10 +15,9 @@ public class Attraction {
      public void affiche() {
         System.out.println("Attraction: " + nom + "\nCoût: " + cout + " dinars\nCondition d'âge: " + conditionAge.getAgeMin() + " ans minimum\nNombre de personnes: " + nbPersonnes + "\nRecette: " + recette + " dinars");
     }
-    public void utilise(Personne p) {
+    public void utilise(Personne p) throws AccesInterditException {
         if (!conditionAge.accesPossible(p)) {
-            System.out.println("Accès interdit: " + p.getNom() + " n'a pas l'âge requis");
-            return;
+            throw new AccesInterditException("Accès interdit: " + p.getNom() + " n'a pas l'âge requis");
         }
         nbPersonnes++;
         recette += cout;

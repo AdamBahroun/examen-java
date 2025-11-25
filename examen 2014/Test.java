@@ -10,9 +10,21 @@ public class Test {
         Personne enfant=new Personne("salah", 6, 120);
         Personne adulte=new Personne("rayan", 25, 175);
         Personne bébé=new Personne("tayeb", 3, 95);
-        manègeEnfant.utilise(enfant);
-        grandHuit.utilise(adulte);   
-        grandHuit.utilise(bébé);
+        try{
+            manègeEnfant.utilise(enfant);
+        }catch(AccesInterditException e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            grandHuit.utilise(adulte);
+        }catch(AccesInterditException e){
+            System.out.println(e.getMessage());
+        }   
+        try{
+            grandHuit.utilise(bébé);
+        }catch(AccesInterditException e){
+            System.out.println(e.getMessage());
+        }
         parc.affiche();
     }
 }
