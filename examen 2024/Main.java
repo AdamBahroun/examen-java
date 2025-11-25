@@ -26,23 +26,43 @@ public class Main {
         System.out.println();
         
         System.out.println("Imene (sans abonnement) veut regarder Inception:");
-        netflix.playContent(imene, "Inception");
+        try {
+            netflix.playContent(imene, "Inception");
+        } catch (ContentNotFoundException | AccessDeniedException e) {
+            System.out.println("Erreur: " + e.getMessage());
+        }
         
         System.out.println();
         System.out.println("Imene regarde Charlie Chaplin:");
-        netflix.playContent(imene, "Charlie Chaplin");
+        try {
+            netflix.playContent(imene, "Charlie Chaplin");
+        } catch (ContentNotFoundException | AccessDeniedException e) {
+            System.out.println("Erreur: " + e.getMessage());
+        }
         
         System.out.println();
         System.out.println("Jihene (avec abonnement) regarde Stranger Things:");
-        netflix.playContent(jihene, "Stranger Things");
+        try {
+            netflix.playContent(jihene, "Stranger Things");
+        } catch (ContentNotFoundException | AccessDeniedException e) {
+            System.out.println("Erreur: " + e.getMessage());
+        }
         
         System.out.println();
         System.out.println("Jihene regarde Friends:");
-        netflix.playContent(jihene, "Friends");
+        try {
+            netflix.playContent(jihene, "Friends");
+        } catch (ContentNotFoundException | AccessDeniedException e) {
+            System.out.println("Erreur: " + e.getMessage());
+        }
         
         System.out.println();
         System.out.println("Jihene cherche un film qui n'existe pas:");
-        netflix.playContent(jihene, "Titanic");
+        try {
+            netflix.playContent(jihene, "Titanic");
+        } catch (ContentNotFoundException | AccessDeniedException e) {
+            System.out.println("Erreur: " + e.getMessage());
+        }
         
         System.out.println();
         System.out.println("Recommandations pour Jihene:");

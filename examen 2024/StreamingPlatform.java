@@ -19,26 +19,22 @@ public class StreamingPlatform{
             nbUsers++;
         
     }
-    public Content findContent(String title){
+    public Content findContent(String title) throws ContentNotFoundException {
         for(int i=0;i<nbContents;i++){
             if(contents[i].getTitle().equals(title)){
                 return contents[i];
             }
         }
-        System.out.println("n'existe oas ");
-        return null;
+        throw new ContentNotFoundException("n'existe pas");
     }
-    public void playContent(User user, String title){
+    public void playContent(User user, String title) throws ContentNotFoundException, AccessDeniedException {
         Content content=findContent(title);
-        if(content!=null){
-            if(user.canPlay(content)){
-                content.play();
-                user.addWatchedContent(content);
-            }else{
-                System.out.println("L'utilisateur n'a pas la permission de lire ce contenu.");
-            }
+        if(user.canPlay(content)){
+            content.play();
+            user.addWatchedContent(content);
+        }else{
+            throw new AccessDeniedException("L'utilisateur n'a pas la permission de lire ce contenu.");
         }
-    
     }
     public Content[] getRecommendations(User user) {
     Content[] recs=new Content[10];
